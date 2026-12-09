@@ -1,7 +1,7 @@
 # Firestore Security Specification (`security_spec.md`)
 
 ## 1. Data Invariants
-1. **Verified Teacher Allowlist**: Only authenticated users with `email_verified == true` and an email matching `l_durban@chuh.org` (case-insensitive) may read or write any classroom, section, student, or pass log document.
+1. **Verified Teacher Allowlist**: Only authenticated users with `email_verified == true` and an email matching `l_durban@chuh.org` or `ky_baker@chuh.org` (case-insensitive) may read or write any classroom, section, student, or pass log document.
 2. **Classroom Singleton Containment**: Only the canonical classroom ID `chuh-tigers` is writable/readable.
 3. **Master Gate Relational Integrity**: Sections cannot exist without `/classrooms/{classroomId}`, students cannot exist without their parent `/sections/{sectionId}`, and passLogs cannot exist without both their parent section and referenced student.
 4. **Identity Integrity**: Every `updatedByEmail` and `recordedBy` field must strictly match the authenticated teacher's verified email (`request.auth.token.email`).
@@ -11,11 +11,11 @@
 
 ## 2. The "Dirty Dozen" Attack Payloads
 1. **Unauthenticated Read/Write**: Request with `auth: null` reading `/classrooms/chuh-tigers`. -> **PERMISSION_DENIED**.
-2. **Unauthorized Email**: Authenticated user `random_student@chuh.org` or `ky_baker@chuh.org` with `email_verified: true` attempting to read or write a student pass. -> **PERMISSION_DENIED**.
+2. **Unauthorized Email**: Authenticated user `random_student@chuh.org` with `email_verified: true` attempting to read or write a student pass. -> **PERMISSION_DENIED**.
 3. **Unverified Email Spoof**: User with `email: 'l_durban@chuh.org'` and `email_verified: false` attempting any read/write. -> **PERMISSION_DENIED**.
 4. **Shadow Field Injection on Classroom**: Authorized teacher sending `{ ..., isAdminOverride: true }` on `/classrooms/chuh-tigers`. -> **PERMISSION_DENIED** (`hasOnly` rejection).
 5. **Shadow Field Injection on Student Update**: Authorized teacher updating `present` while injecting `ghostField: "hack"` in `update`. -> **PERMISSION_DENIED** (`affectedKeys().hasOnly(...)` rejection).
-6. **Email Audit Spoofing**: `l_durban@chuh.org` trying to write `updatedByEmail: "other_teacher@chuh.org"`. -> **PERMISSION_DENIED**.
+6. **Email Audit Spoofing**: `l_durban@chuh.org` trying to write `updatedByEmail: "ky_baker@chuh.org"`. -> **PERMISSION_DENIED**.
 7. **Client-Forged Timestamp**: Authorized teacher sending `updatedAt: new Date(2020, 0, 1)` instead of `serverTimestamp()` (`request.time`). -> **PERMISSION_DENIED**.
 8. **ID Poisoning**: Creating a student with ID `invalid/id/../../root` or a 200-char string. -> **PERMISSION_DENIED** (`isValidId`).
 9. **Pass Counter Overflow / Negative Value**: Setting `q1Used: -1` or `q1Used: 999` exceeding `q1Total`. -> **PERMISSION_DENIED**.

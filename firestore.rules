@@ -27,7 +27,7 @@ service cloud.firestore {
       return isSignedIn()
         && request.auth.token.email_verified == true
         && request.auth.token.email is string
-        && request.auth.token.email.lower() in ['l_durban@chuh.org'];
+        && request.auth.token.email.lower() in ['l_durban@chuh.org', 'ky_baker@chuh.org'];
     }
 
     function isOwnAuditEmail(emailField) {

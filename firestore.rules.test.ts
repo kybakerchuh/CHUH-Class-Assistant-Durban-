@@ -32,7 +32,7 @@ export const DIRTY_DOZEN_PAYLOADS: DirtyDozenCase[] = [
     auth: { uid: 'u_student', email: 'student@chuh.org', email_verified: true },
     payload: { isCurrentlyOut: true },
     expectedOutcome: 'PERMISSION_DENIED',
-    enforcedByRule: "email.lower() in ['l_durban@chuh.org']",
+    enforcedByRule: "email.lower() in ['l_durban@chuh.org', 'ky_baker@chuh.org']",
   },
   {
     id: 3,

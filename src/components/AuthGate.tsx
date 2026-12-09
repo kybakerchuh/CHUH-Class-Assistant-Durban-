@@ -97,7 +97,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ user, authLoading }) => {
             </p>
 
             <div className="bg-black border border-neutral-800 rounded-2xl p-4 space-y-2">
-              <p className="text-xs font-bold text-yellow-400">Authorized Teacher</p>
+              <p className="text-xs font-bold text-yellow-400">Authorized Teachers</p>
               <ul className="space-y-1.5 text-xs text-neutral-300 font-mono">
                 {ALLOWED_TEACHER_EMAILS.map((email) => (
                   <li key={email} className="flex items-center gap-2">

@@ -4,6 +4,7 @@ export const CLASSROOM_ID = 'chuh-tigers';
 
 export const ALLOWED_TEACHER_EMAILS = [
   'l_durban@chuh.org',
+  'ky_baker@chuh.org',
 ] as const;
 
 export const QUARTERS: Quarter[] = ['Q1', 'Q2', 'Q3', 'Q4'];
